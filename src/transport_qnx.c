@@ -1,5 +1,5 @@
 /* QNX 8.0 transport, compiled only with qcc (__QNX__ defined).
-   Resource manager at /dev/sentinel: sensor clients name_open()
+   Named service /dev/name/local/sentinel: clients name_open()
    it and MsgSend sensor_msg_t; the supervisor thread runs
    SCHED_FIFO, MsgReceives, evaluates the same safety_evaluate()
    used by the host build, and MsgReplies decision_t. A pulse
@@ -22,6 +22,7 @@ static uint32_t age_ms[SENSOR_COUNT] = {0,0,0,0};
 
 static void *supervisor(void *arg){
     name_attach_t *att = name_attach(NULL, "sentinel", 0);
+    if(!att) return NULL;
     struct sched_param sp = { .sched_priority = 30 };
     pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
     /* 5 ms pulse timer on the same channel */
@@ -32,6 +33,7 @@ static void *supervisor(void *arg){
     for(;;){
         sensor_msg_t m; struct _msg_info info;
         int rcvid = MsgReceive(att->chid, &m, sizeof m, &info);
+        if(rcvid == -1) continue; /* interrupted: keep supervising */
         if(rcvid == 0){ /* pulse: age every heartbeat by 5 ms */
             for(int i=0;i<SENSOR_COUNT;i++) age_ms[i]+=5;
             continue;
