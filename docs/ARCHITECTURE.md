@@ -21,7 +21,7 @@ the policy unit-testable without a target.
 ```mermaid
 sequenceDiagram
     participant C as Sensor client
-    participant S as Supervisor (/dev/sentinel)
+    participant S as Supervisor (/dev/name/local/sentinel)
     participant P as 5 ms pulse timer
     C->>S: MsgSend(sensor_msg_t)
     S->>S: record value + heartbeat timestamp
@@ -33,7 +33,7 @@ sequenceDiagram
     end
 ```
 
-Clients find the supervisor by name via `name_attach` (`/dev/sentinel`), so
+Clients find the supervisor by name via `name_attach` (`/dev/name/local/sentinel`), so
 sensor processes can start, die and restart without hardcoded channel IDs —
 exactly the lifecycle a real vehicle network has.
 

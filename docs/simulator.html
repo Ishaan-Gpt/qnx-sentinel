@@ -69,7 +69,7 @@ footer{color:#64748b;font-size:13px;margin-top:18px;line-height:1.5}footer a{col
 </div></div>
 <div class="card" style="margin-top:20px"><h2>Supervisor event log</h2><div class="log" id="log"></div></div>
 </section></div>
-<footer>Policy: ≥2 silent &gt;250 ms → SAFE_STOP · obstacle &lt;8 m → brake 40/70/100% · 1 silent → DEGRADED, brake 30%, steering 60% · driver attention &lt;0.35 → DEGRADED, steering 50%. TPMS is shown as an auxiliary stream; the four core sensors drive the C policy. Host-verified policy; QNX 8.0 transport written (MsgSend/MsgReceive, <code>/dev/sentinel</code>, pulse heartbeat, SCHED_FIFO), QEMU capture pending licence — no claim we cannot show. <a href="https://github.com/Ishaan-Gpt/qnx-sentinel">Repo</a> · <a href="CODELAB.md">Codelab</a> · <a href="https://devpost.com/software/sentinel-the-car-stays-safe-when-its-eyes-die">Devpost</a></footer>
+<footer>Policy: ≥2 silent &gt;250 ms → SAFE_STOP · obstacle &lt;8 m → brake 40/70/100% · 1 silent → DEGRADED, brake 30%, steering 60% · driver attention &lt;0.35 → DEGRADED, steering 50%. TPMS is shown as an auxiliary stream; the four core sensors drive the C policy. Host-verified policy; QNX 8.0 transport written (MsgSend/MsgReceive, <code>/dev/name/local/sentinel</code>, pulse heartbeat, SCHED_FIFO), QEMU capture pending licence — no claim we cannot show. <a href="https://github.com/Ishaan-Gpt/qnx-sentinel">Repo</a> · <a href="CODELAB.md">Codelab</a> · <a href="https://devpost.com/software/sentinel-the-car-stays-safe-when-its-eyes-die">Devpost</a></footer>
 </div>
 <script>
 const S=[
@@ -96,7 +96,7 @@ if(q==='degraded'||q==='safestop'){setTimeout(()=>killSensor('camera'),350);}
 if(q==='safestop'){setTimeout(()=>killSensor('driver'),900);}
 if(q==='obstacle'){document.getElementById('obstacle').value=3.6;document.getElementById('obsLabel').textContent='3.6 m';}
 log('supervisor started · SCHED_FIFO safety thread · 5 ms pulse');
-log('4 core sensor clients connected to /dev/sentinel');
+log('4 core sensor clients connected to /dev/name/local/sentinel');
 function evaluate(now){
  const age={};core.forEach(id=>age[id]=alive[id]?Math.min(20,now-last[id]):now-last[id]);
  const silent=core.filter(id=>age[id]>250);

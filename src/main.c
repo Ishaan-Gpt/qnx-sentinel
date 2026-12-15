@@ -1,5 +1,5 @@
 /* Sentinel supervisor.
-   QNX build: sensor clients connect with name_open("/dev/sentinel")
+   QNX build: sensor clients connect with name_open("sentinel")
    and MsgSend sensor_msg_t; the supervisor MsgReceives on a
    SCHED_FIFO thread and MsgReplies with decision_t.
    Host build (this file): identical structs over pipes, so the

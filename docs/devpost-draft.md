@@ -24,7 +24,7 @@ and holds the vehicle safe.
 ## How we built it
 C on QNX 8.0 (QEMU x86_64, SDP 8.0 via QNX Everywhere).
 Native synchronous message passing carries sensor readings in
-and decisions back. A named service (/dev/sentinel) lets
+and decisions back. A named service (/dev/name/local/sentinel) lets
 clients attach by name. A 5 ms pulse timer ages heartbeats
 even when nothing arrives, which is what makes death
 detectable. The safety thread runs SCHED_FIFO above the

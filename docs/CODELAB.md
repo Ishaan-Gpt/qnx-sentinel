@@ -118,8 +118,8 @@ string — every decision explains itself in the log.
 The QNX transport lives in [`src/transport_qnx.c`](../src/transport_qnx.c) and
 uses the primitives this problem actually needs:
 
-- **Named service:** `name_attach()` publishes `/dev/sentinel`; sensor clients
-  `name_open("/dev/sentinel")` and `MsgSend()` a `sensor_msg_t`.
+- **Named service:** `name_attach()` publishes `/dev/name/local/sentinel`; sensor clients
+  `name_open("sentinel")` and `MsgSend()` a `sensor_msg_t`.
 - **Synchronous IPC:** the supervisor `MsgReceive()`s and `MsgReply()`s with a
   `decision_t` — the client blocks until the safety decision exists.
 - **Pulse heartbeat:** a 5 ms `SIGEV_PULSE_INIT` timer ages every heartbeat

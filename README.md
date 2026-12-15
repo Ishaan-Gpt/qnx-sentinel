@@ -63,7 +63,7 @@ flowchart LR
         S4["👁️ Driver attention"]
     end
     subgraph QNX["QNX 8.0 supervisor — SCHED_FIFO prio 30"]
-        RM["/dev/sentinel<br/>resource manager<br/>name_attach"]
+        RM["/dev/name/local/sentinel<br/>resource manager<br/>name_attach"]
         MSG["MsgReceive / MsgReply<br/>synchronous IPC"]
         PULSE["5 ms pulse timer<br/>SIGEV_PULSE_INIT<br/>heartbeat ageing"]
         POL["safety_evaluate()<br/>pure · allocation-free<br/>bounded loops"]
@@ -79,7 +79,7 @@ flowchart LR
 The safety policy (`src/safety.c`) is **pure, allocation-free C with bounded loops
 only** — its worst case is measurable, which is why we can quote 34 µs honestly.
 The QNX transport (`src/transport_qnx.c`) uses the primitives this problem actually
-needs: native synchronous message passing, a named `/dev/sentinel` service, a 5 ms
+needs: native synchronous message passing, a named `/dev/name/local/sentinel` service, a 5 ms
 pulse heartbeat, and a `SCHED_FIFO` safety thread above the sensor clients.
 Deep dive: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -115,9 +115,13 @@ mkqnximage --type=qemu --arch=x86_64       # copy sentinel-qnx into the image
 > **Honest status:** the policy and demo are host-verified today (numbers above,
 > reproducible in one command). The QNX 8.0 transport layer is written against
 > native message passing, pulses and `SCHED_FIFO`, and builds under `qcc` with the
-> SDP 8.0 target in the Makefile; our myQNX licence did not land in time to capture
-> the QEMU run before the deadline, so the video shows the host build of the
-> identical policy code, labelled as such. No claim we cannot show.
+> SDP 8.0 target in the Makefile and stub-compiles clean with `-Werror`. Our free
+> SDP 8.0 non-commercial licence has been granted, accepted and deployed, and
+> the QNX Software Center installers are downloaded; the SDP install itself
+> needs myQNX credential entry, so the QEMU capture is the immediate next step
+> (exact status and finish-line commands: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)).
+> The video shows the host build of the identical policy code, labelled as
+> such. No claim we cannot show.
 
 ## 📂 Layout
 
@@ -132,6 +136,7 @@ mkqnximage --type=qemu --arch=x86_64       # copy sentinel-qnx into the image
 | `docs/BENCHMARKS.md` | Host benchmark log and method |
 | `docs/simulator.html` | Interactive live simulation (GitHub Pages) |
 | `docs/CODELAB.md` | Step-by-step tutorial: host build → fault injection → QNX port |
+| `docs/DEPLOYMENT.md` | Licence/installer status, exact QEMU finish line, criteria checklist |
 
 ## 👥 Team
 
