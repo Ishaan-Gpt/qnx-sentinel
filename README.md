@@ -11,7 +11,7 @@
 [![Language](https://img.shields.io/badge/C11-allocation--free-1f6f43?style=for-the-badge)](#)
 [![Licence](https://img.shields.io/badge/Licence-MIT-333?style=for-the-badge)](LICENSE)
 
-**[▶ Watch the 55-second fault-injection demo](https://youtu.be/7ms3k-ER61I)** · **[Devpost entry](https://devpost.com/software/sentinel-the-car-stays-safe-when-its-eyes-die)**
+**[🖥️ Live simulation — kill a sensor yourself](https://ishaan-gpt.github.io/qnx-sentinel/simulator.html)** · **[📚 Codelab](docs/CODELAB.md)** · **[▶ Demo video](https://youtu.be/ERBkKM6pH0g)** · **[Devpost entry](https://devpost.com/software/sentinel-the-car-stays-safe-when-its-eyes-die)**
 
 </div>
 
@@ -130,6 +130,8 @@ mkqnximage --type=qemu --arch=x86_64       # copy sentinel-qnx into the image
 | `docs/ARCHITECTURE.md` | Components, message flow, heartbeat timing |
 | `docs/SAFETY_CASE.md` | Hazards, mitigations, deterministic guarantees |
 | `docs/BENCHMARKS.md` | Host benchmark log and method |
+| `docs/simulator.html` | Interactive live simulation (GitHub Pages) |
+| `docs/CODELAB.md` | Step-by-step tutorial: host build → fault injection → QNX port |
 
 ## 👥 Team
 
