@@ -1,0 +1,8 @@
+t(s)  mode       brake steer  decision_us  reason
+ 0.0  NORMAL         0   100           0  all sensors healthy
+ 3.7  NORMAL        40   100           2  obstacle at 7 m
+ 4.2  NORMAL        70   100           1  obstacle at 4 m
+4.5  FAULT INJECTED: camera process killed
+ 4.7  DEGRADED      30    60           1  camera sensor silent 255 ms, degraded
+
+cycles=1747  decision latency avg=1 us  worst=35 us
